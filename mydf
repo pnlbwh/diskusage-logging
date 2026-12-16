@@ -20,7 +20,7 @@ dfcmd() {
     local _dir=$1
     local _cmd
     read -d '' _cmd << EOF || true
-df -HP $_dir | sed -n '2p' | awk 'BEGIN{OFS=",";} { print \$5,\$3 }' | sed 's/%//g' | sed 's/T//g'
+df -HP $_dir | awk 'NR==2 {u=toupper(substr(\$3,length(\$3))); n=substr(\$3,1,length(\$3)-1)+0; if(u=="P")n*=1000; sub(/%/,"",\$5); printf "%s,%g",\$5,n}'
 EOF
     echo $_cmd
 }
