@@ -70,6 +70,9 @@ do
     elif [ $directory == /data/predict1 ]
     then
         _dirs="$directory $directory/data_from_nda $directory/data_from_nda_dev $directory/home"
+    elif [ $directory == /data/predict2 ]
+    then
+        _dirs="$directory $directory/data_from_nda $directory/MRI_ROOT $directory/home"
     fi
 
     for subdir in $_dirs
