@@ -69,7 +69,7 @@ do
         _dirs="$directory $directory/home $directory/Collaborators $directory/projects"
     elif [ $directory == /data/predict1 ]
     then
-        _dirs="$directory $directory/data_from_nda $directory/data_from_nda_dev $directory/home"
+        _dirs="$directory $directory/data_from_nda $directory/home"
     elif [ $directory == /data/predict2 ]
     then
         _dirs="$directory $directory/data_from_nda $directory/MRI_ROOT $directory/home"
