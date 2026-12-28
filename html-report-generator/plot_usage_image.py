@@ -26,7 +26,7 @@ def get_usage_chart(logdf_path, dir_list, default_lookback_window, colors):
 
         # Add the annotation to the plot, where the position is x=last_date, y=last_value
         subplot_line.annotate(
-            f"{round(last_value)}",
+            str(round(float(last_value))),
             (last_date, last_value),
             textcoords="offset points", xytext=(25, 0),
             fontsize=12, fontweight='medium',
