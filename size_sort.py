@@ -36,11 +36,7 @@ def main():
         usage()
     
 
-    # read list of people ever been at PNL
-    dpeople= pd.read_csv(pjoin(dirname(abspath(__file__)), 'user_name.csv'))
-    
     # local folders
-    dpeople.set_index('uid', inplace=True)
     remote=int(os.getenv('REMOTE',0))
     
     df= pd.read_csv(infoFile)
@@ -64,10 +60,13 @@ def main():
                         st_uid= uid
 
                 try:
-                    owner= dpeople.loc[stat.st_uid]
-                    if pd.isna(owner.fname):
-                        # if name does not exist, populate user ID
-                        owner.fname=owner.user
+                    query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y .ldap_pass | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid)
+                    # print(query)
+                    with Popen(query,
+                        shell=True, stdout=PIPE) as p:
+                        stdout=p.communicate()[0]
+                    
+                    owner.fname= stdout.decode('utf-8').strip()
 
                 except:
                     class owner:
