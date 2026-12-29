@@ -60,25 +60,19 @@ def main():
                     class stat:
                         st_uid= uid
 
-                try:
-                    query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y {}/.ldap_pass" \
-                          " | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid, SCRIPTDIR)
-                    # print(query)
-                    with Popen(query,
-                        shell=True, stdout=PIPE) as p:
-                        stdout=p.communicate()[0]
-                    
-                    owner.fname= stdout.decode('utf-8').strip()
-
-                except:
-                    class owner:
-                        fname=''
-                        user=''
+                query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y {}/.ldap_pass" \
+                      " | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid, SCRIPTDIR)
+                # print(query)
+                with Popen(query,
+                    shell=True, stdout=PIPE) as p:
+                    stdout=p.communicate()[0]
+                
+                owner= stdout.decode('utf-8').strip()
 
                 df_parent.loc[j]= [
                     dir,
                     round(df[' SizeG'][i],ndigits=2),
-                    owner.fname,
+                    owner,
                     df[' Last Modified'][i]
                 ]
             
