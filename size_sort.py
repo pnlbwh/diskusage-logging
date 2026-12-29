@@ -59,6 +59,9 @@ def main():
                     class stat:
                         st_uid= uid
 
+                class owner:
+                    fname=''
+
                 try:
                     query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y .ldap_pass | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid)
                     # print(query)
@@ -66,15 +69,17 @@ def main():
                         shell=True, stdout=PIPE) as p:
                         stdout=p.communicate()[0]
                     
-                    fname= stdout.decode('utf-8').strip() or str(stat.st_uid)
+                    owner.fname= stdout.decode('utf-8').strip()
 
-                except Exception:
-                    fname= str(stat.st_uid)
+                except:
+                    class owner:
+                        fname=''
+                        user=''
 
                 df_parent.loc[j]= [
                     dir,
                     round(df[' SizeG'][i],ndigits=2),
-                    fname,
+                    owner.fname,
                     df[' Last Modified'][i]
                 ]
             
