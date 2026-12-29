@@ -6,6 +6,7 @@ from os.path import isdir, dirname, abspath, join as pjoin
 import os
 from subprocess import Popen, PIPE
 
+SCRIPTDIR=dirname(abspath(__file__))
 
 def usage():
     print('''Organize directories according to last access date.
@@ -60,7 +61,8 @@ def main():
                         st_uid= uid
 
                 try:
-                    query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y .ldap_pass | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid)
+                    query="ldapsearch -H ldaps://ldap-unix.partners.org -D sf284@partners.org -W -b dc=partners,dc=org uidNumber={} sn givenname -y {}/.ldap_pass" \
+                          " | awk '/^givenName:/{{g=$2}} /^sn:/{{s=$2}} END{{print g, s}}'".format(stat.st_uid, SCRIPTDIR)
                     # print(query)
                     with Popen(query,
                         shell=True, stdout=PIPE) as p:
