@@ -67,7 +67,7 @@ def main():
                     shell=True, stdout=PIPE) as p:
                     stdout=p.communicate()[0]
                 
-                owner= stdout.decode('utf-8').strip()
+                owner= stdout.decode('utf-8').strip() or stat.st_uid
 
                 df_parent.loc[j]= [
                     dir,
