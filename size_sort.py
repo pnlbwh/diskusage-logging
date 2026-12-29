@@ -66,17 +66,15 @@ def main():
                         shell=True, stdout=PIPE) as p:
                         stdout=p.communicate()[0]
                     
-                    owner.fname= stdout.decode('utf-8').strip()
+                    fname= stdout.decode('utf-8').strip() or str(stat.st_uid)
 
-                except:
-                    class owner:
-                        fname=''
-                        user=''
+                except Exception:
+                    fname= str(stat.st_uid)
 
                 df_parent.loc[j]= [
                     dir,
                     round(df[' SizeG'][i],ndigits=2),
-                    owner.fname,
+                    fname,
                     df[' Last Modified'][i]
                 ]
             
